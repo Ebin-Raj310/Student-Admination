@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css(v=2)}">
+</head>
+<body class="success-bg">
+<main class="login-card">
+    <a class="brand login-brand" th:href="@{/}">
+        <span class="brand-mark">ER</span>
+        <span>ER College <small>ADMIN PORTAL</small></span>
+    </a>
+    <div class="eyebrow dark">ADMINISTRATION</div>
+    <h1>Welcome back.</h1>
+    <p>Sign in to manage student applications.</p>
+    <div class="alert" th:if="${error}" th:text="${error}"></div>
+    <form th:action="@{/admin/login}" method="post">
+        <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required placeholder="Enter admin username">
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required placeholder="Enter password">
+        </div>
+        <button class="btn-primary full-button" type="submit">Sign in <span>→</span>
+    </button>
+    </form>
+    <a class="back-link" th:href="@{/}">← Back to student form</a>
+</main>
+</body>
+</html>

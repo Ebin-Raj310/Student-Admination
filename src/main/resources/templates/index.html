@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Login | ER College Admission</title>
+    <link rel="stylesheet" th:href="@{/css/style.css(v=2)}">
+</head>
+<body class="success-bg">
+<main class="login-card">
+    <a class="brand login-brand" th:href="@{/login}">
+        <span class="brand-mark">ER</span>
+        <span>ER College <small>COLLEGE ADMISSIONS</small></span>
+    </a>
+    <div class="eyebrow dark">STUDENT LOGIN</div>
+    <h1>Welcome.</h1>
+    <p>Enter your email and a password to open the admission form.</p>
+    <div class="alert" th:if="${error}" th:text="${error}"></div>
+    <form th:action="@{/login}" method="post">
+        <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required placeholder="name@example.com" th:value="${email}">
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required placeholder="Enter any password">
+        </div>
+        <button class="btn-primary full-button" type="submit">Open admission form <span>→</span></button>
+    </form>
+    <a class="back-link" th:href="@{/admin/login}">Admin login →</a>
+</main>
+</body>
+</html>

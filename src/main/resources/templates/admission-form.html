@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Admission | ER College</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-bg">
+<header class="topbar">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark">ER</span>
+        <span>ER College <small>COLLEGE ADMISSIONS</small></span>
+    </a>
+    <div class="top-actions">
+        <a class="admin-link" th:href="@{/admin/login}">Admin Login ↗</a>
+        <a class="logout-link" th:href="@{/logout}">Log out ↗</a>
+    </div>
+</header>
+<main class="form-layout">
+  <section class="intro-panel">
+      <div class="eyebrow">ADMISSIONS OPEN · 2027–28</div>
+      <h1>Start your next<br><span>chapter here.</span></h1>
+      <p>Take the first step towards your future. Complete the student admission form and our admissions team will review your application.</p>
+      <div class="intro-points">
+          <div><b>01</b><span style="color:black;">Fill in your details</span></div>
+          <div><b>02</b><span style="color:black;">Submit your application</span></div>
+          <div><b>03</b><span style="color:black;">We’ll get in touch</span></div>
+      </div>
+      <div class="intro-foot">A brighter future begins with one application.</div>
+  </section>
+  <section class="form-card">
+      <div class="form-heading"><div>
+          <div class="eyebrow dark">STUDENT APPLICATION</div>
+          <h2>Admission form</h2>
+          <p>Fields marked * are required.</p>
+      </div>
+          <span class="step-pill">FORM 01 / 01</span>
+      </div>
+    <form th:action="@{/admission}" th:object="${student}" method="post">
+      <div class="form-grid">
+        <div class="field full">
+            <label for="studentName">Full name *</label>
+            <input id="studentName" type="text" th:field="*{studentName}" placeholder="Enter your full name">
+            <small class="error" th:errors="*{studentName}"></small>
+        </div>
+        <div class="field">
+            <label for="email">Email address *</label>
+            <input id="email" type="email" th:field="*{email}" placeholder="name@example.com">
+            <small class="error" th:errors="*{email}"></small>
+        </div>
+        <div class="field">
+            <label for="phone">Phone number *</label>
+            <input id="phone" type="tel" th:field="*{phone}" maxlength="10" placeholder="10-digit mobile number">
+            <small class="error" th:errors="*{phone}"></small>
+        </div>
+        <div class="field">
+            <label for="dob">Date of birth *</label>
+            <input id="dob" type="date" th:field="*{dob}">
+            <small class="error" th:errors="*{dob}"></small>
+        </div>
+        <div class="field">
+            <label for="gender">Gender *</label>
+            <select id="gender" th:field="*{gender}">
+                <option value="">Select gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+            <small class="error" th:errors="*{gender}"></small>
+        </div>
+        <div class="field">
+            <label for="qualification">Highest qualification *</label>
+            <select id="qualification" th:field="*{qualification}">
+                <option value="">Select qualification</option>
+                <option value="SSLC">SSLC</option>
+                <option value="HSC">HSC</option>
+                <option value="Diploma">Diploma</option>
+                <option value="UG">UG</option>
+                <option value="PG">PG</option>
+                <option value="Other">Other</option>
+            </select>
+            <small class="error" th:errors="*{qualification}"></small>
+        </div>
+        <div class="field">
+            <label for="course">Course applying for *</label>
+            <select id="course" th:field="*{course}">
+                <option value="">Select course</option>
+                <option value="B.E.Automobile Engineering">B.E.Automobile Engineering</option>
+                <option value="B.E.Biomedical Engineering">B.E.Biomedical Engineering</option>
+                <option value="B.E. Computer Science">B.E. Computer Science</option>
+                <option value="B.E.Civil Engineering">B.E.Civil Engineering</option>
+                <option value="B.E Electrical and Electronics Engineering">B.E Electrical and Electronics Engineering</option>
+                <option value="B.E.Electronics with Communication Engineering">B.E.Electronics with Communication Engineering</option>
+                <option value="B.E.Mechanical Engineering">B.E.Mechanical Engineering</option>
+                <option value="B.Tech.Information Technology">B.Tech.Information Technology</option>
+                <option value="B.Tech.Artificial intelligence and Machine learning">B.Tech.Artificial intelligence and Machine learning</option>
+                <option value="M.E. Computer Science">M.E. Computer Science</option>
+                <option value="M.E.Civil Engineering">M.E.Civil Engineering</option>
+                <option value="M.E.Electrical and Electronics Engineering">M.E.Electrical and Electronics Engineering</option>
+                <option value="M.E.Electronics with Communication Engineering">M.E.Electronics with Communication Engineering</option>
+                <option value="M.E.Mechanical Engineering">M.E.Mechanical Engineering</option>
+                <option value="MBA">MBA</option>
+                <option value="Other">Other</option>
+            </select>
+            <small class="error" th:errors="*{course}"></small>
+        </div>
+        <div class="field full">
+            <label for="address">Residential address *</label>
+            <textarea id="address" rows="3" th:field="*{address}" placeholder="Door no, street, city, state, PIN code"></textarea>
+            <small class="error" th:errors="*{address}"></small>
+        </div>
+      </div>
+      <div class="form-bottom">
+          <span style="color:black;">Your information is used only for admission processing.</span>
+          <button class="btn-primary" type="submit">Submit application <span>→</span>
+          </button>
+      </div>
+    </form>
+  </section>
+</main><footer class="site-footer">© 2026 ER College · Student Admissions Portal</footer>
+</body>
+</html>
