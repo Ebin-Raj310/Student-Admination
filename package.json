@@ -1,0 +1,16 @@
+{
+  "name": "student-admission",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "exceljs": "^4.4.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

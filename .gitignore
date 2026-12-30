@@ -3,3 +3,7 @@
 *.iml
 .vscode/
 *.log
+.vercel/
+.env
+.env.*
+node_modules/

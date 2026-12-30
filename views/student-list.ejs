@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Applications</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-bg">
+<header class="topbar dashboard-top">
+    <a class="brand" href="/admin/dashboard">
+        <span class="brand-mark">ER</span>
+        <span>ER College <small>ADMIN DASHBOARD</small></span>
+    </a>
+    <div class="top-actions">
+        <a class="admin-link" href="/">Student form</a>
+        <a class="logout-link" href="/admin/logout">Log out ↗</a>
+    </div>
+</header>
+<main class="dashboard-wrap">
+    <div class="dash-title">
+        <div>
+            <div class="eyebrow dark">OVERVIEW</div>
+            <h1>Student applications</h1>
+            <p>Review and manage submitted admission forms.</p>
+        </div>
+        <a class="btn-primary link-button" href="/admin/students/export">↓ Export Excel</a>
+    </div>
+<section class="stat-card">
+    <div class="stat-icon">▤</div>
+    <div>
+        <span>Total applications</span>
+        <strong><%= totalStudents %></strong>
+    </div>
+</section>
+<section class="table-card">
+    <div class="table-toolbar">
+        <h2>All students</h2>
+        <form class="search-form" action="/admin/dashboard" method="get">
+            <input name="keyword" value="<%= keyword %>" placeholder="Search name or email...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+<div class="table-scroll">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Contact</th>
+            <th>Course</th>
+            <th>Qualification</th>
+            <th>Applied on</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% for (const student of students) { %><tr>
+            <td><%= student.id %></td>
+            <td>
+                <strong><%= student.studentName %></strong>
+                <small class="sub-cell"><%= student.gender %> &middot; <%= student.dob %></small>
+            </td>
+            <td>
+                <span><%= student.email %></span>
+                <small class="sub-cell"><%= student.phone %></small>
+            </td>
+            <td><%= student.course %></td>
+            <td><%= student.qualification %></td>
+            <td><%= student.admissionDate %></td>
+            <td>
+                <div class="row-actions">
+                <a class="edit-action" href="/admin/students/edit/<%= student.id %>">Edit</a>
+                    <form action="/admin/students/delete/<%= student.id %>" method="post" onsubmit="return confirm('Delete this student record?')">
+                        <button class="delete-action" type="submit">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        <% } if (!students.length) { %><tr><td colspan="7" class="empty-state">No student applications found.</td>
+        </tr>
+        <% } %></tbody>
+    </table>
+</div>
+    <div class="table-note">Showing matching student records. Export Excel downloads all records.</div>
+</section>
+</main>
+</body>
+</html>

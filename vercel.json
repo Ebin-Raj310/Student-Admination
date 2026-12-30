@@ -1,0 +1,13 @@
+{
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "src/main/resources/static",
+  "functions": {
+    "api/index.js": { "includeFiles": "views/**" }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?route=login" },
+    { "source": "/:page(login|logout|admission|success|admin)", "destination": "/api/index?route=:page" },
+    { "source": "/admin/:path*", "destination": "/api/index?route=admin/:path*" }
+  ]
+}

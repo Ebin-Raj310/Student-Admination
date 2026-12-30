@@ -1,0 +1,14 @@
+target/
+test/
+node_modules/
+.mvn/
+src/main/java/
+src/test/
+src/main/resources/templates/
+src/main/resources/image/
+src/main/resources/application*.properties
+pom.xml
+mvnw*
+database.sql
+Dockerfile
+.env*
