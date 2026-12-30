@@ -38,6 +38,7 @@
           <span class="step-pill">FORM 01 / 01</span>
       </div>
     <form action="/admission" method="post">
+        <% if (error) { %><div class="alert" role="alert"><%= error %></div><% } %>
       <div class="form-grid">
         <div class="field full">
             <label for="studentName">Full name *</label>

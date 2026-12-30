@@ -9,13 +9,13 @@ test('student and admin workflows', async t => {
   await initialize(db);
   process.env.ADMIN_PASSWORD = 'test-only-secret';
   const headers = {};
-  async function visit(route,body,status=200,keyword='') {
+  async function visit(route,body,status=200,keyword='',getDb=async()=>db) {
     let output;
     const res = {
       setHeader(k,v) { if (k==='Set-Cookie') headers.cookie=v.split(';')[0]; },
       end(data) { output=data; }
     };
-    await handle({url:'/',query:{route,keyword},method:body?'POST':'GET',headers,body},res,async()=>db);
+    await handle({url:'/',query:{route,keyword},method:body?'POST':'GET',headers,body},res,getDb);
     assert.equal(res.statusCode,status,route);
     return output;
   }
@@ -24,7 +24,11 @@ test('student and admin workflows', async t => {
   const student={email:'test@example.org',studentName:'A <B>',phone:'0123456789',dob:'2001-01-02',gender:'Male',qualification:'UG',course:'MBA',address:'Test'};
   await visit('login',student,303);
   assert.match(await visit('admission'),/test@example.org/);
-  assert.match(await visit('admission',{...student,phone:'1'}),/10-digit/);
+  const offline = async()=>{ throw new Error('offline'); };
+  assert.match(await visit('admission',{...student,phone:'1'},200,'',offline),/10-digit/);
+  const failed = await visit('admission',student,503,'',offline);
+  assert.match(failed,/could not confirm/);
+  assert.match(failed,/A &lt;B&gt;/);
   await visit('admission',student,303);
   await visit('success');
   assert.match(await visit('admission',student),/already registered/);

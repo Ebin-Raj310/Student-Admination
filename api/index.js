@@ -11,7 +11,7 @@ let pool;
 let initialized;
 async function database() {
   const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-  if (!connectionString) throw Error('Database unavailable');
+  if (!connectionString) throw Object.assign(new Error('Missing database URL'), {code:'DATABASE_URL_MISSING'});
   pool ??= new pg.Pool({connectionString, max: 3, connectionTimeoutMillis: 5000});
   initialized ??= initialize(pool).catch(err => { initialized = null; throw err; });
   await initialized;
@@ -50,11 +50,11 @@ async function handle(req,res,getDb) {
   const post = req.method === 'POST';
   const send = (code,text) => { res.statusCode = code; res.end(text); };
   const redirect = path => { res.setHeader('Location',path); send(303,''); };
-  const render = (name,data={}) => {
+  const render = (name,data={},status=200) => {
     if (!templates.has(name)) templates.set(name, ejs.compile(readFileSync('views/'+name+'.ejs','utf8')));
     const html = templates.get(name)({error:'',errors:{},email:'',...data});
     res.setHeader('Content-Type','text/html; charset=utf-8');
-    send(200,html);
+    send(status,html);
   };
   if (!['GET','HEAD','POST'].includes(req.method)) return send(405,'Method not allowed');
   if (post && (req.headers['sec-fetch-site'] === 'cross-site' ||
@@ -94,7 +94,6 @@ async function handle(req,res,getDb) {
     if (!secret || !(expiry>Date.now()) || !equal(cookie('admin'),token(expiry))) return redirect('/admin/login');
   }
 
-  const db = await getDb();
   const match = /^admin\/students\/(edit|update|delete)\/(\d+)$/.exec(route);
   const id = match?.[2];
   if (post && (route === 'admission' || match?.[1] === 'update')) {
@@ -106,17 +105,24 @@ async function handle(req,res,getDb) {
     if (Object.keys(errors).length) return retry();
     const values = fields.map(key=>student[key]);
     try {
+      const db = await getDb();
       if (id) {
         const result = await db.query('UPDATE admissions SET ('+columns+')=($1,$2,$3,$4,$5,$6,$7,$8) WHERE id=$9 RETURNING id',[...values,id]);
         if (!result.rows.length) return send(404,'Student not found');
       } else await db.query('INSERT INTO admissions ('+columns+') VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',values);
     } catch (error) {
-      if (error.code !== '23505') throw error;
+      if (error.code !== '23505') {
+        console.error('Admission save failed',error.code || error.name);
+        return render(id?'edit-student':'admission-form',{
+          student,errors,error:'We could not confirm your submission. Your entries are still here. Please try again later.'
+        },503);
+      }
       errors.email = 'This email is already registered';
       return retry();
     }
     return redirect(id?'/admin/dashboard':'/success');
   }
+  const db = await getDb();
   if (match?.[1] === 'delete' && post) {
     await db.query('DELETE FROM admissions WHERE id=$1',[id]);
     return redirect('/admin/dashboard');

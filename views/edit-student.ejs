@@ -18,6 +18,7 @@
         <div class="eyebrow dark">UPDATE RECORD</div>
         <h2>Edit student details</h2>
         <form action="/admin/students/update/<%= student.id %>" method="post">
+            <% if (error) { %><div class="alert" role="alert"><%= error %></div><% } %>
             <div class="form-grid">
 <div class="field full">
     <label>Full name</label>
